@@ -26,6 +26,8 @@ For more information, email scase@eng.utoledo.edu
 
 We are currently still setting everything up. Please come back later. All information in this wiki is subject to change at anytime and is currently being built.
 
+We are currently creating logic diagrams for the functions inside of FEMM.
+
 #Contributing
 
 In order to contribute to the project, fork the Omni-FEM code and then submit a pull request when edits have been made.
