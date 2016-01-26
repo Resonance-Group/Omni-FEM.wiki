@@ -26,7 +26,7 @@ For more information, email scase@eng.utoledo.edu
 
 We are currently still setting everything up. Please come back later. All information in this wiki is subject to change at anytime and is currently being built.
 
-We are currently creating logic diagrams for the functions inside of FEMM.
+We are currently creating Use Case diagrams for the modules inside of FEMM. This will allow us to determine the architecture used in creating FEMM.
 
 #Contributing
 
