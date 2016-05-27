@@ -24,9 +24,7 @@ For more information, email scase@eng.utoledo.edu
 
 #Progress
 
-We are currently still setting everything up. Please come back later. All information in this wiki is subject to change at anytime and is currently being built.
-
-We are currently creating Use Case diagrams for the modules inside of FEMM. This will allow us to determine the architecture used in creating FEMM.
+Currently, we are creating the main UI for Omni-FEMM. We have settled with using wxWidgets as the C++ gui design. Right now, there are bits of FEMM that we are using and we are porting FEMM over to Omni-FEM. There are some functions that will look identical (with different variable names for better understanding), more documentation is being added.
 
 #Contributing
 
