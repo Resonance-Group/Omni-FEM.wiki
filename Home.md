@@ -18,9 +18,7 @@ The ultimate goal of SCASE is to support the simulation and development of emerg
 
 #Support
 
-This project is currently being supported by the company Resonance Group (www.resonancegroupusa.com) and the University of Toledo College of Engineering (http://www.utoledo.edu/engineering/) under the group SCASE (Scientific Computing Applications and Software Engineering).
-
-For more information, email scase@eng.utoledo.edu 
+This project is currently being supported by the company Resonance Group (www.resonancegroupusa.com). For more information, please email: phillipmobley@resonancegroupusa.com
 
 #Progress
 
