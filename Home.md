@@ -18,7 +18,7 @@ The ultimate goal of of this project is to support the simulation and developmen
 
 #Support
 
-This project is currently being supported by the company Resonance Group (www.resonancegroupusa.com). For more information, please email: phillipmobley@resonancegroupusa.com
+This project is currently being supported by the company Resonance Group (www.resonancegroupusa.com). For more information, please email: phillipmobley@resonancegroupusa.com. I am currently the solo developer for this program.
 
 #Progress
 
