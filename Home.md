@@ -22,7 +22,7 @@ This project is currently being supported by the company Resonance Group (www.re
 
 #Progress
 
-Currently, we are creating the main UI for Omni-FEMM. We have settled with using wxWidgets as the C++ gui design. Right now, there are bits of FEMM that we are using and we are porting FEMM over to Omni-FEM. There are some functions that will look identical (with different variable names for better understanding), more documentation is being added.
+Currently, I am working on the main UI interface for Omni-FEM. I expect that this will be completed mid-April. If everything goes smooth-ish. See the issues for more information.
 
 #Contributing
 
