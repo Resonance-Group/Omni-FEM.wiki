@@ -22,7 +22,7 @@ This project is currently being supported by the company Resonance Group (www.re
 
 #Progress
 
-Currently, I am working on the main UI interface for Omni-FEM. I expect that this will be completed mid-April. If everything goes smooth-ish. See the issues for more information.
+Currently, I am working on the GMSH integration with Omni-FEM. Major functionality has been completed but testing is required.
 
 #Contributing
 
