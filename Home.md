@@ -1,4 +1,4 @@
-#About
+# About
 
 The roots of Omni-FEM begin with FEMM (Finite Element Method Magnetics). Omni-FEM will restructure FEMM in order to incorporate native linux support, native transient support, SPICE coupled FEA simulator, and more. Currently, Omni-FEM will be built in order to handle 3-D electromagnetics. However, through the support of the community, we expect that Omni-FEM will branch out into other fields and be able to simulate coupled multiphysics. We expect that Omni-FEM will be able to simulate not only electromagnetics but also structual mechanics, plasma physics, and biology. 
 
@@ -16,14 +16,14 @@ In order to create Omni-FEM, I will be integrating DEAL.II, Trilinos, and BOOST 
 
 The ultimate goal of of this project is to support the simulation and development of emerging technologies, at a low cost, by sharing the source code for Omni-FEM as an open source project. This project will allow free access to the same powerful capabilities implemented in commercial software packages such as COMSOL, Ansys, and MagNet. As an open source project, small businesses, low budget research projects, and freelance researchers will be given an increased opportunity to be creative and innovative in their field. This will lead to the rapid development of emerging technologies. 
 
-#Support
+# Support
 
 This project is currently being supported by the company Resonance Group (www.resonancegroupusa.com). For more information, please email: phillipmobley@resonancegroupusa.com. I am currently the solo developer for this program. My fork has the latest copy and right now, I update the master repository (this one) about once a month. If more traffic comes through, I will start to update more frequently.
 
-#Progress
+# Progress
 
 Currently, I am working on the GMSH integration with Omni-FEM. Major functionality has been completed but testing is required.
 
-#Contributing
+# Contributing
 
 In order to contribute to the project, fork the Omni-FEM code and then submit a pull request when edits have been made.
