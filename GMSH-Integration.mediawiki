@@ -65,7 +65,15 @@ Now, there may be some instance where the path that is found does not form a clo
 
 In some instances, the program will miss a block label and there exists a block label that is not assigned to a closed path even though it is within the geometry model. For example, the air gap between the stater and rotor of an electrical motor.
 
-The program will check to see if the counter of used block labels is >= the size of the block label list. If not, then this means that a label was not used and this there exists a closed path that the Closed Path Algorithm was unable to detect.
+The program will check to see if the counter of used block labels is >= the size of the block label list. If not, then this means that a label was not used and there could exist a closed path that the Closed Path Algorithm was unable to detect.
+
+Once a unused block label is found, the Algorithm will take all of the edges in the model and calculate the distance between the block label and the midpoint of the edge. The data is then sorted in a multimap data structure where the Key is the distance and the value is the edge. The algorithm will then iterate over the multimap creating a closed path with the Value edge as the starting edge for the closed path. The algorithm will check if the closed path encompasses the block label. If it does, then the mesh settings of the block label will be saved in the closed path and the path will be added to a temporary listing of additional paths that need to go through the hole detection algorithm and the GMSH geometry creation algorithm.
+
+For the Hole detection, Block Label detection, and GMSH Geometry Creation Algorithms, they are able to take a pointer pointing to the list of closed paths to operate on. If the pointer is null, then the algorithms will operate on the master list.
+
+=== GMSH Geometry Creation Algorithm ===
+
+
 
 == Setting GMSH Settings ==
 
