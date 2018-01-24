@@ -41,15 +41,15 @@ loop through all of the holes for each closed path in order to find the hole tha
 
 The third part is hole combination. The will go through and check if any 2 holes share the same edge. If so, then the program will recreate a closed path that excludes the common edge, add the new hole to the list of holes, and delete the 2 holes that contained the common edge. In the event that two holes share 2 common edges and if the result of removing the common edges creates two possible closed path, then the algorithm will locate the closed path with the greatest distance. This is a modification of the Closed Path detection algorithm where instead of finding the shortest path, the algorithm will look for the longest path. This case usually occurs for if a hole creates a circular pattern. An example of this would be the stater/rotor in an electrical motor. 
 
-## Block Label Detection Algorithm
+=== Block Label Detection Algorithm ===
 
 The Block Label Detection Algorithm is the simplest algorithm created. First, the program would locate all of the block labels that are within the bounding box of the closed path. If so, the program will check if the label is contained within the closed path by using the winding number algorithm. This will create a master list of the all of the block labels contained within the closed path. Next, the algorithm will check which labels are contained in the holes of the closed face by using the winding number algorithm. If the label is within a hole, then the program will remove the label from the list. This process repeats itself until 1 label is found that is not contained in any of the holes. Once found, the property of that label is transferred to the property data type within the closed path for easy access and the block label is set to a used state and a counter is incremented.
 
-## Winding Number Algorithm
+=== Winding Number Algorithm ===
 
 The winding number algorithm is an algorithm that is used in order to determine if a point is contained within a closed path. Typically, this algorithm uses a summation of all of the angles that a point makes with each edge. However, it was discovered that the program could simply check if a point is to the left or right of an edge. In a counter clockwise direction, if a point is to the left of the edge, then the point could be "inside" the closed path. If to the right, then the point could be "outside" the closed path. If the point is to the left of an edge, a counter is incremented, if to the right, the counter is decremented. After checking all of the edges, if the counter is <= 0, the point is said to be outside the closed path. If the counter is > 0, the point is said to be inside the closed path.
 
-## Closed Path Detection Algorithm
+=== Closed Path Detection Algorithm ===
 
 The Closed Path Detection Algorithm uses a modified version of the Dijkstra's algorithm for locating the shortest path. Dijkstra's algorithm is used to find the shortest path between two points by associating a cost function to each line that the algorithm can take. In this instance, the cost function would be the distance that the edge traverses. For lines, this would be distance formula. For arcs, this would be the equation of the arc length. 
 
@@ -61,12 +61,12 @@ This process continues until the size of the list is equal to 0. Once done, the 
 
 Now, there may be some instance where the path that is found does not form a closed path and it is the only path that is found. In this case, the algorithm will return the partial path and the program will perform a check on the path to see if it is a closed path or not. If so, then the path will be added to the master list. If not a closed path, then the path will not be added to the master list and an error message will be logged. In either case, all edges of the path are marked as visited.
 
-## Forgotten Label Algorithm
+=== Forgotten Label Algorithm ===
 
 In some instances, the program will miss a block label and there exists a block label that is not assigned to a closed path even though it is within the geometry model. For example, the air gap between the stater and rotor of an electrical motor.
 
 The program will check to see if the counter of used block labels is >= the size of the block label list. If not, then this means that a label was not used and this there exists a closed path that the Closed Path Algorithm was unable to detect.
 
-# Setting GMSH Settings
+== Setting GMSH Settings ==
 
 Settings
