@@ -1,10 +1,10 @@
 This wiki page will include information on how GMSH was integrated with the Omni-FEM. Since Omni-FEM uses GMSH version 3.0.4, this is the version that will be included. This page will be useful as there is no documentation provided with GMSH.
 
-# Overview
+== Overview ==
 
 GMSH is an open source mesh generator that is capable of generating 2-D and 3-D meshes. The version in Omni-FEM is exclusive to 2-D mesh generation. GMSH is capable of generating triangle and quadrilateral meshes. Since DealII only uses quads as the mesh, Omni-FEM uses GMSH quad generator.
 
-# Geometry Overview
+== Geometry Overview ==
 
 For 2-D meshes, the structure of a model is as follows (in increasing dimension); vertex (0-D, GVertex), lines/arcs (1-D, GEdge), faces (2-D, GFace). Faces are composed of a set of lines and lines are composed of a set of vertexes. In GMSH, a face is represented by a "line loop". Lines are designated by their tag numbers which are assigned based on the order of creation, for the most part. A line loop is list of the tag numbers that form the face. Designating faces is required for 2-D meshes. When adding geometries to GMSH, the API will return pointers of the recently added geometry entity.
 
@@ -12,7 +12,7 @@ All geometry pieces within GMSH contain their own tag number which can be access
 
 A face is also comprised of a holes which are also designated by a line loop. A hole would is basically a face within a face. For holes, two faces cannot share a GEdge. If they do, then GMSH sends an error stating that a matrix has reach singularity and will then go into an infinite loop. Setting the mesh size for a particular face does not occur within the mesh attributes data structure of the face but rather is set to the GVertexs or GEdges. This depends on a particular bit setting for the program. This setting is found in the CTX data structure.
 
-# Algorithm Overview
+== Algorithm Overview ==
 
 Any algorithm that is used to convert user geometry into GMSH geometry for 2-D would need to do the following:
 
@@ -28,11 +28,11 @@ Typically speaking, steps 2 and 3 can be performed at the same time. In Omni-FEM
 
 When adding an edge to the GMSH model, the program gets the tag numbers of the two nodes connecting the line and from there obtains the corresponding GVertex pointer from the GMSH model. If the line is an arc, Omni-FEM will add another GVertex at the center of the arc. The program will then pass the pointers for the start and end nodes into the corresponding line function (Omni-FEM will pass the center GVertex into the corresponding arc function).
 
-# Geometry Algorithms Overview
+== Geometry Algorithms Overview ==
 
 This section provides an overview of the geometry algorithms that Omni-FEM used in order to construct the GMSH geometry.
 
-## Hole Detection Algorithm
+=== Hole Detection Algorithm ===
 
 The goal of the hole detection algorithm is to locate all of the top level holes within a closed path/face. The top level hole is defined as follows. If there exists a hole within a hole within a hole (within n number holes), then the top level hole would be the very first hole. Only this hole needs to be define, everything else underneath will be ignored by the GMSH mesher. Also, two holes are unable to share the same edge
 
