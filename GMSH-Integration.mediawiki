@@ -73,7 +73,11 @@ For the Hole detection, Block Label detection, and GMSH Geometry Creation Algori
 
 === GMSH Geometry Creation Algorithm ===
 
+For converting the geometry into GMSH geometry, the algorithm requires a few steps. First, the algorithm checks if the mesh settings pointer is not set to null or the mesh settings is not set to No Mesh. If it is null, then this means that the user forgot to assign the closed path to a block label and no mesh will be created. If the user set the mesh settings to be No Mesh, then it is obvious what the algorithm should do. If the closed path is suppose to mesh the closed path, the next thing that the algorithm does is converting the path edges into the corresponding GEdges. If the edge is an arc, then the algorithm will call the GMSH function for creating an arc GEdge. If the edge is a line, then the GMSH function for creating a line GEdge is called. For each GEdge that is called, the algorithm will check if the user specified that edge to have a specific mesh size. If so, then this mesh size will override the mesh size found in the mesh settings of the closed path. If there is no mesh size specified, then the mesh size of the edge will be set to the mesh size found in the mesh settings of the closed path. This process continues for each edge found in the path.
 
+In order to add in the edges, Omni-FEM stores the GMSH tag numbers in the nodes connecting the edges together. The algorithm will look up the tag number belonging to each node and call the appropriate edge function with the correct GVertex pointer found by the tag number. If the edge is an arc, then the algorithm will add a GVertex for the center of the arc and use the returned point as the center.
+
+Thirdly, the algorithm will need to add in the holes for each closed path.
 
 == Setting GMSH Settings ==
 
