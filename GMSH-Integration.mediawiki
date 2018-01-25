@@ -1,8 +1,12 @@
-This wiki page will include information on how GMSH was integrated with the Omni-FEM. Since Omni-FEM uses GMSH version 3.0.4, this is the version that will be included. This page will be useful as there is no documentation provided with GMSH.
+This wiki page will include information on how GMSH was integrated with the Omni-FEM. Since Omni-FEM uses GMSH version 3.0.4, this is the wiki will be written with this in mind. This page will be useful as there is no documentation provided with GMSH.
 
 == Overview ==
 
 GMSH is an open source mesh generator that is capable of generating 2-D and 3-D meshes. The version in Omni-FEM is exclusive to 2-D mesh generation. GMSH is capable of generating triangle and quadrilateral meshes. Since DealII only uses quads as the mesh, Omni-FEM uses GMSH quad generator.
+
+GMSH is structured as such. A GModel is contains relevent data about the GMSH model. For exmaple, a GModel contains the GVertexs, GEdges, and GFaces that comprise the GMSH model. GVertexs, GEdges, and GFaces all inherit from the GEntity data type. All geometry data types are designed by their tag number. Tag numbers are not global. This means that the tag number range is different for each GEntity.
+
+Both the .c and .h files reference additional .h files. This can create some confusion and a possible circular path reference. As such, there are many instances where one .c file depends on a .h file which depends on the .h file that belongs to the .c file. A rough diagram was created in order to keep track of the references for GMSH. Note that this diagram is only for 2D meshes. The diagram is attach below where the names of the header files are in boxes and the lines connecting them indicate a dependency. Note that the .c file is not included in the diagram but it is implied that the .c file goes along with the .h file. 
 
 == Geometry Overview ==
 
@@ -83,4 +87,33 @@ Once the line loop is created, the algorithm will create the face for the GMSH g
 
 == Setting GMSH Settings ==
 
-Settings
+In order create a proper mesh settings for GMSH must be setup properly. Below are some mesh settings that Omni-FEM sets in order to mesh with GMSH:
+
+=== Constant Values ===
+
+CTX::instance()->mesh.recombinationTestNewStrat = 0;
+CTX::instance()->mesh.nProc = 0;
+CTX::instance()->mesh.nbProc = 0;
+
+CTX::instance()->lc = 2.5; 
+CTX::instance()->mesh.algoSubdivide = 1; 
+CTX::instance()->mesh.secondOrderIncomplete = 0; 
+CTX::instance()->mesh.lcExtendFromBoundary = 1; 
+CTX::instance()->mesh.recombineAll = 1;
+	
+CTX::instance()->mesh.algo3d = 1;
+CTX::instance()->mesh.lcFromPoints = 0;
+CTX::instance()->mesh.lcFromCurvature = 1;
+
+It is not currently known how recombinationTestNewStrat, nProc, and nbProc effect the mesh settings. It was discovered that in GMSH, these values were always set to 0;
+
+The lc is the characteristic length of the mesh settings. From debugging through GMSH, it would appear that the charactersitic length was set close to 2.5. It maybe slightly lower then that in GMSH. How GMSH calculates the lc value is currently unkown at this time.
+
+The algoSubdivide is set to 1 in order to tell GMSH that it needs to mesh with quads only. secondOrderIncomplete is set to 0 in order to indicate to GMSH that the program needs to use complete meshes only and there really should be 0 triangles in the final mesh. lcExtendFromBoundary is set to 1 in order to indicate that the mesh characteristic length needs to extend from the boundary of the face. recombineAll is set to 1 indicates that there should be no mixing of triangle mesh and a quad mesh
+
+This is not necessary since we are dealing with only 2D but it was discovered that algo3d was set to 1 and then it stayed. lcFromPoints is set to 0 in order to indicate that we are not getting the mesh settings from the points and lcFromCurvature is set to 1 in order to indicate that the mesh size of the face should be set by the mesh size of the edges.
+
+=== User Defined Settings ===
+
+This next section indicates which settings are editable by the user.
+
