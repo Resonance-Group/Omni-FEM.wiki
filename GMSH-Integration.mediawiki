@@ -91,19 +91,19 @@ In order create a proper mesh settings for GMSH must be setup properly. Below ar
 
 === Constant Values ===
 
-CTX::instance()->mesh.recombinationTestNewStrat = 0;
-CTX::instance()->mesh.nProc = 0;
-CTX::instance()->mesh.nbProc = 0;
+mesh.recombinationTestNewStrat = 0;
+mesh.nProc = 0;
+mesh.nbProc = 0;
 
-CTX::instance()->lc = 2.5; 
-CTX::instance()->mesh.algoSubdivide = 1; 
-CTX::instance()->mesh.secondOrderIncomplete = 0; 
-CTX::instance()->mesh.lcExtendFromBoundary = 1; 
-CTX::instance()->mesh.recombineAll = 1;
+lc = 2.5; 
+mesh.algoSubdivide = 1; 
+mesh.secondOrderIncomplete = 0; 
+mesh.lcExtendFromBoundary = 1; 
+mesh.recombineAll = 1;
 	
-CTX::instance()->mesh.algo3d = 1;
-CTX::instance()->mesh.lcFromPoints = 0;
-CTX::instance()->mesh.lcFromCurvature = 1;
+mesh.algo3d = 1;
+mesh.lcFromPoints = 0;
+mesh.lcFromCurvature = 1;
 
 It is not currently known how recombinationTestNewStrat, nProc, and nbProc effect the mesh settings. It was discovered that in GMSH, these values were always set to 0;
 
