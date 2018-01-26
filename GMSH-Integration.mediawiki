@@ -117,3 +117,25 @@ This is not necessary since we are dealing with only 2D but it was discovered th
 
 This next section indicates which settings are editable by the user.
 
+mesh.optimizeLloyd
+mesh.multiplePasses
+
+mesh.remeshAlgo
+mesh.algo2d
+mesh.algoRecombine
+
+mesh.nbSmoothing
+
+mesh.lcFactor
+mesh.lcMin
+mesh.lcMax
+
+mesh.order
+
+The optimize Lloyd parameter is used to in the blossom quad algorithm in the mesh. This value determines the number of smoothing steps for the blossom quad algorithm which will effect the smoothing of the mesh.
+
+The multiple passes parameter was not implemented in GMSH; however, Omni-FEM implemented this parameter by re meshing the already created mesh n number of times. The value n is the multiple passes parameter. In the GMSH GUI, this has the same effect as clicking on the mesh2D button n number of times.
+
+The remeshAlgo is unknown on its effect on the mesh at this time.
+
+The mesh.algo2d parameter effects what algorithm GMSH should use for creating the mesh. This is independent of using the Blossom algorithm for mesh recombination. The options for 2D meshes are Mesh Adapt, Delaunay, Frontal , and Auto algorithms.
