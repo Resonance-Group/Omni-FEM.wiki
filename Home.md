@@ -22,7 +22,7 @@ This project is currently being supported by the company Resonance Group (www.re
 
 # Progress
 
-Currently, I am working on the GMSH integration with Omni-FEM. Major functionality has been completed but testing is required.
+Currently, I am working on the post procecssor for the simulator. There is a alpha prototype of the solver available that only solves for the voltage scalar field and the electric field in a linear medium
 
 # Contributing
 
